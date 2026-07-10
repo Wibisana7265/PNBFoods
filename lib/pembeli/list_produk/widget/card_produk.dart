@@ -50,40 +50,66 @@ class CardProduk extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadiusGeometry.circular(10),
-                      child: Stack(
-                        alignment: AlignmentGeometry.center,
-                        children: [
-                          Container(
-                            child: produk.fotoProduk == "" || produk.fotoProduk == null 
-                            ? 
-                            Icon(Icons.image_rounded, size: 100, color: Warna.warnaBackground,) 
-                            : 
-                            Image.network(produk.fotoUrl!, fit: BoxFit.cover, width: width, height: 220, cacheHeight: 400, color: habis ? Colors.black38 : null, colorBlendMode: BlendMode.darken,),
-                          ),
-                          if (habis)
-                            Center(
-                              child: Container(
-                                padding: EdgeInsets.all(10),
-                                decoration: BoxDecoration(
-                                  color: Colors.black54,
-                                  borderRadius: BorderRadius.circular(50)
-                                ),
-                                child: Row(
-                                  spacing: 5,
-                                  children: [
-                                    Icon(Icons.warning_amber,
-                                      size: 24,
-                                      color: Warna.warnaWarning,
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadiusGeometry.circular(10),
+                        child: Stack(
+                          alignment: AlignmentGeometry.center,
+                          children: [
+                            Container(
+                              child: produk.fotoProduk == "" || produk.fotoProduk == null 
+                              ? 
+                              Icon(Icons.image_rounded, size: 100, color: Warna.warnaBackground,) 
+                              : 
+                              Image.network(
+                                produk.fotoUrl!,
+                                fit: BoxFit.cover,
+                                width: double.infinity,
+                                height: 220,
+                                cacheHeight: 400,
+                                color: habis ? Colors.black38 : null,
+                                colorBlendMode: BlendMode.darken,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Icon(Icons.broken_image_rounded, size: 100, color: Warna.warnaBackground,);
+                                },
+                                loadingBuilder: (context, child, loadingProgress) {
+                                  if (loadingProgress == null) return child;
+                                  return SizedBox(
+                                    height: 220,
+                                    child: Center(
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Warna.warnaAccent,
+                                      ),
                                     ),
-                                    Text("Habis", style: TextStyle(color: Colors.white, fontWeight: FontWeight.w500, fontSize: 18)),
-                                  ],
-                                ) 
-                                
+                                  );
+                                },
                               ),
                             ),
-                        ],
+                            if (habis)
+                              Center(
+                                child: Container(
+                                  padding: EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: Colors.black54,
+                                    borderRadius: BorderRadius.circular(50)
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    spacing: 5,
+                                    children: [
+                                      Icon(Icons.warning_amber,
+                                        size: 24,
+                                        color: Warna.warnaWarning,
+                                      ),
+                                      Text("Habis", style: TextStyle(color: Colors.white, fontWeight: FontWeight.w500, fontSize: 18)),
+                                    ],
+                                  ) 
+                                  
+                                ),
+                              ),
+                          ],
+                        )
                       )
                     )
                   ],
@@ -94,19 +120,25 @@ class CardProduk extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     color: isAccent ? Colors.white : Colors.black,
                   ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
                 Row(
                   children: [
-                    Text(formatRupiah(produk.hargaProduk),
-                      style: TextStyle(
-                        color: isAccent ? Colors.white : Warna.warnaAccent,
-                        fontWeight: FontWeight.w500
+                    Flexible(
+                      child: Text(formatRupiah(produk.hargaProduk),
+                        style: TextStyle(
+                          color: isAccent ? Colors.white : Warna.warnaAccent,
+                          fontWeight: FontWeight.w500
+                        ),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                     Spacer(),
                     Visibility(
                       visible: isAccent,
                       child: Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           Container(
                             padding: EdgeInsets.only(left: 10, top: 1, right: 10, bottom: 1),
